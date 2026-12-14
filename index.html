@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#070b14" id="metaThemeColor" />
+  <title>KAliori — Arda Çetin Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-overlay: rgba(7, 11, 20, 0.76);
+      --bg-splash: rgba(7, 11, 20, 0.94);
+      --glass-card: rgba(15, 23, 42, 0.48);
+      --glass-sub: rgba(30, 41, 59, 0.42);
+      --glass-btn: rgba(255, 255, 255, 0.08);
+      --glass-btn-hover: rgba(255, 255, 255, 0.14);
+      --glass-input: rgba(15, 23, 42, 0.58);
+      --glass-nav: rgba(9, 14, 26, 0.72);
+      --glass-modal: rgba(13, 20, 36, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --ring-track: rgba(255, 255, 255, 0.12);
+
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --accent-contrast: #ffffff;
+    }
+
+    html[data-theme="light"] {
+      --bg-overlay: rgba(241, 245, 249, 0.80);
+      --bg-splash: rgba(248, 250, 252, 0.94);
+      --glass-card: rgba(255, 255, 255, 0.62);
+      --glass-sub: rgba(255, 255, 255, 0.55);
+      --glass-btn: rgba(255, 255, 255, 0.65);
+      --glass-btn-hover: rgba(255, 255, 255, 0.88);
+      --glass-input: rgba(255, 255, 255, 0.78);
+      --glass-nav: rgba(255, 255, 255, 0.78);
+      --glass-modal: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(15, 23, 42, 0.11);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --ring-track: rgba(15, 23, 42, 0.10);
+    }
+
+    html[data-accent="emerald"] {
+      --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.18); --accent-border: rgba(16, 185, 129, 0.45); --accent-contrast: #ffffff;
+    }
+    html[data-accent="blue"] {
+      --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.18); --accent-border: rgba(59, 130, 246, 0.45); --accent-contrast: #ffffff;
+    }
+    html[data-accent="purple"] {
+      --accent: #8b5cf6; --accent-soft: rgba(139, 92, 246, 0.18); --accent-border: rgba(139, 92, 246, 0.45); --accent-contrast: #ffffff;
+    }
+    html[data-accent="amber"] {
+      --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.20); --accent-border: rgba(245, 158, 11, 0.48); --accent-contrast: #0f172a;
+    }
+    html[data-accent="rose"] {
+      --accent: #f43f5e; --accent-soft: rgba(244, 63, 94, 0.18); --accent-border: rgba(244, 63, 94, 0.45); --accent-contrast: #ffffff;
+    }
+
+    * {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      color: var(--text-primary);
+      padding-bottom: 96px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Blurlu Fitness Arka Plan Katmanı */
+    .fitness-bg-layer {
+      position: fixed;
+      inset: -24px;
+      z-index: -2;
+      background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: blur(18px) saturate(1.15);
+      transform: scale(1.06);
+    }
+    .fitness-bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-overlay);
+      transition: background 0.3s ease;
+    }
+
+    /* Buzlu Cam Bileşenler */
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.28), var(--glass-highlight);
+    }
+
+    .glass-sub {
+      background: var(--glass-sub);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+    }
+
+    .glass-btn {
+      background: var(--glass-btn);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      transition: all 0.2s ease;
+    }
+    .glass-btn:hover {
+      background: var(--glass-btn-hover);
+    }
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-input {
+      background: var(--glass-input);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+    .glass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .glass-modal {
+      background: var(--glass-modal);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+    }
+
+    .accent-text { color: var(--accent); }
+    .accent-bg {
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 82%, #000));
+      color: var(--accent-contrast);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px -4px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .accent-soft-box {
+      background: var(--accent-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-border);
+    }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes pulse-mic {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+    }
+    .mic-recording { animation: pulse-mic 1.3s infinite; background-color: #ef4444 !important; color: #fff !important; }
+
+    @keyframes splashFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.03); pointer-events: none; visibility: hidden; }
+    }
+    .splash-hide { animation: splashFadeOut 0.5s ease forwards; }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .logo-float { animation: logoFloat 2.6s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Blurlu Fitness Arka Planı -->
+  <div class="fitness-bg-layer"></div>
+  <div class="fitness-bg-tint"></div>
+
+  <!-- Açılış Ekranı -->
+  <div id="splashScreen" style="background-color: var(--bg-splash);" class="fixed inset-0 z-50 backdrop-blur-2xl flex flex-col items-center justify-between py-14 px-6 text-center">
+    <div class="w-full flex justify-center">
+      <span class="accent-soft-box accent-text text-[11px] font-bold tracking-[0.22em] uppercase px-4 py-1.5 rounded-full">
+        Kişisel Beslenme & Performans
+      </span>
+    </div>
+
+    <div class="flex flex-col items-center">
+      <div class="logo-float accent-bg w-24 h-24 rounded-3xl flex items-center justify-center mb-6">
+        <span class="text-4xl font-extrabold tracking-tighter">KA</span>
+      </div>
+
+      <h1 class="text-4xl font-extrabold tracking-tight mb-1.5">
+        KA<span class="accent-text">liori</span>
+      </h1>
+
+      <p class="text-xs font-semibold tracking-wider uppercase text-sec mb-6">
+        Designed and prepared by Ali Özkan
+      </p>
+
+      <div class="accent-soft-box px-6 py-3.5 rounded-2xl max-w-xs shadow-lg">
+        <p class="text-[10px] uppercase tracking-widest text-sec font-bold mb-0.5">Özel Sürüm</p>
+        <p class="text-sm font-extrabold accent-text tracking-wide">
+          Bu sürüm ARDA ÇETİN için hazırlanmıştır
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-2.5 w-full max-w-xs">
+      <div class="w-44 h-1.5 rounded-full overflow-hidden" style="background: var(--ring-track);">
+        <div id="splashBar" class="accent-bg h-full w-0 transition-all duration-700 ease-out"></div>
+      </div>
+      <p class="text-[11px] text-mut">Yükleniyor...</p>
+    </div>
+  </div>
+
+  <!-- Üst Başlık -->
+  <header style="background-color: var(--glass-nav); border-color: var(--glass-border);" class="sticky top-0 z-30 backdrop-blur-xl border-b px-4 py-3.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="accent-bg w-9 h-9 rounded-xl flex items-center justify-center">
+          <span class="text-sm font-extrabold">KA</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-lg font-extrabold tracking-tight leading-none">
+              KA<span class="accent-text">liori</span>
+            </h1>
+            <span class="accent-soft-box accent-text text-[9px] font-extrabold px-1.5 py-0.5 rounded-md uppercase">Arda Çetin</span>
+          </div>
+          <p id="currentDateLabel" class="text-[11px] text-sec font-medium mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="openThemeModal()" class="glass-btn p-2 rounded-xl text-sec" title="Tema ve Renk">
+          <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </button>
+        <button onclick="openGuideModal()" class="glass-btn px-2.5 py-2 rounded-xl text-[11px] font-bold text-sec" title="Yedekleme & Kurulum">
+          Yedek & Kurulum
+        </button>
+        <button onclick="openSettingsModal()" class="glass-btn p-2 rounded-xl text-sec relative" title="Hedef ve Ayarlar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="apiWarningDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Bağlantı Anahtarı Uyarısı -->
+    <div id="apiBanner" onclick="openSettingsModal()" class="hidden cursor-pointer glass-card rounded-2xl border-amber-500/40 p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">!</span>
+        <div>
+          <p class="text-xs font-bold text-amber-400">Otomatik Besin Tanıma Anahtarı Eksik</p>
+          <p class="text-[11px] text-sec">Besin hesaplamasını aktif etmek için dokunup anahtarını gir.</p>
+        </div>
+      </div>
+      <span class="text-xs font-bold text-amber-400 shrink-0">Ayarla →</span>
+    </div>
+
+    <!-- Tarih Geçişi -->
+    <div class="flex items-center justify-between glass-card rounded-2xl px-3 py-2">
+      <button onclick="changeDate(-1)" class="glass-btn p-1.5 rounded-xl text-sec">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="selectedDateText" class="text-sm font-bold">Bugün</span>
+        <button id="todayJumpBtn" onclick="jumpToToday()" class="hidden text-[11px] accent-soft-box accent-text px-2.5 py-0.5 rounded-full font-semibold">Bugüne Dön</button>
+      </div>
+      <button onclick="changeDate(1)" class="glass-btn p-1.5 rounded-xl text-sec">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Ana Kalori & Açık Özeti Kartı -->
+    <section class="glass-card rounded-3xl p-5 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-4">
+        <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+          <svg class="w-36 h-36" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" style="stroke: var(--ring-track);" stroke-width="10" fill="transparent" />
+            <circle id="calorieRing" class="progress-ring__circle" cx="60" cy="60" r="50" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="transparent" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+            <span class="text-[10px] uppercase tracking-wider text-sec font-semibold">Toplam Alınan</span>
+            <span id="consumedCalDisplay" class="text-2xl font-extrabold mt-0.5">0</span>
+            <span class="text-[11px] accent-text font-bold">kcal</span>
+          </div>
+        </div>
+
+        <div class="flex-1 space-y-2.5">
+          <div class="glass-sub rounded-2xl p-2.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-sec">Günlük Hedef</span>
+              <button onclick="openSettingsModal()" id="goalCalDisplay" class="font-bold underline decoration-dotted underline-offset-4">1900 kcal</button>
+            </div>
+          </div>
+
+          <div class="glass-sub rounded-2xl p-2.5">
+            <div class="flex justify-between items-center text-xs">
+              <span id="remainingLabel" class="text-sec">Kalan Limit</span>
+              <span id="remainingCalDisplay" class="font-extrabold accent-text">1900 kcal</span>
+            </div>
+          </div>
+
+          <div id="deficitBadgeBox" class="accent-soft-box rounded-2xl p-2.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="accent-text font-semibold">Kalori Açığı</span>
+              <span id="deficitDisplay" class="font-extrabold accent-text">2400 kcal</span>
+            </div>
+            <p id="deficitSubtext" class="text-[10px] text-sec mt-0.5">Günlük yakıma (TDEE) göre net açık</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Makro Barları -->
+      <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t" style="border-color: var(--glass-border);">
+        <div class="glass-sub rounded-2xl p-2.5 text-center">
+          <p class="text-[11px] text-sec font-medium">Protein</p>
+          <p id="proteinTotal" class="text-sm font-bold text-sky-400 mt-0.5">0g</p>
+        </div>
+        <div class="glass-sub rounded-2xl p-2.5 text-center">
+          <p class="text-[11px] text-sec font-medium">Karbonhidrat</p>
+          <p id="carbTotal" class="text-sm font-bold text-amber-400 mt-0.5">0g</p>
+        </div>
+        <div class="glass-sub rounded-2xl p-2.5 text-center">
+          <p class="text-[11px] text-sec font-medium">Yağ</p>
+          <p id="fatTotal" class="text-sm font-bold text-rose-400 mt-0.5">0g</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hızlı Besin Giriş Alanı -->
+    <section class="glass-card rounded-3xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <label for="foodInput" class="text-xs font-bold uppercase tracking-wider accent-text">
+          Öğün & Besin Girişi
+        </label>
+        <span id="aiStatusBadge" class="text-[11px] text-sec">Hazır</span>
+      </div>
+
+      <div class="relative">
+        <textarea id="foodInput" rows="2" placeholder="Örn: Zurna dürüm, 2 haşlanmış yumurta, 1 kase mercimek çorbası..." class="glass-input w-full rounded-2xl p-3.5 pr-12 text-sm resize-none outline-none transition"></textarea>
+        <button id="micBtn" onclick="toggleVoiceInput()" type="button" title="Sesle Söyle" class="glass-btn absolute right-2.5 bottom-2.5 w-9 h-9 rounded-xl flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="mealTypeSelect" class="glass-input rounded-xl px-3 py-2.5 text-xs font-semibold outline-none">
+          <option value="Kahvaltı">Kahvaltı</option>
+          <option value="Öğle Yemeği">Öğle Yemeği</option>
+          <option value="Akşam Yemeği">Akşam Yemeği</option>
+          <option value="Ara Öğün">Ara Öğün</option>
+        </select>
+
+        <button id="analyzeBtn" onclick="analyzeAndAddFood()" class="accent-bg flex-1 font-extrabold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-50">
+          <span id="analyzeBtnText">Hesapla ve Ekle</span>
+          <svg id="analyzeSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+        </button>
+      </div>
+
+      <!-- Hızlı Örnekler -->
+      <div class="flex gap-1.5 overflow-x-auto pb-1 pt-0.5">
+        <button onclick="quickFill('2 haşlanmış yumurta ve 1 dilim tam buğday ekmeği')" class="glass-btn shrink-0 text-[11px] text-sec px-3 py-1.5 rounded-full">+ 2 Yumurta & Ekmek</button>
+        <button onclick="quickFill('200 gr ızgara tavuk göğsü ve 1 kase yoğurt')" class="glass-btn shrink-0 text-[11px] text-sec px-3 py-1.5 rounded-full">+ 200g Tavuk & Yoğurt</button>
+        <button onclick="quickFill('1 tabak pirinç pilavı')" class="glass-btn shrink-0 text-[11px] text-sec px-3 py-1.5 rounded-full">+ 1 Tabak Pilav</button>
+        <button onclick="quickFill('1 orta boy muz ve 1 fincan sade kahve')" class="glass-btn shrink-0 text-[11px] text-sec px-3 py-1.5 rounded-full">+ Muz & Kahve</button>
+      </div>
+    </section>
+
+    <!-- Günlük Öğün Listesi -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-bold">Bugün Yediklerim</h2>
+        <span id="entryCountBadge" class="text-xs text-sec font-medium">0 besin</span>
+      </div>
+      <div id="foodListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <footer class="text-center pt-4 pb-2 space-y-0.5">
+      <p class="text-[11px] font-semibold text-sec">KAliori • Designed and prepared by Ali Özkan</p>
+      <p class="text-[10px] accent-text font-bold">Bu sürüm ARDA ÇETİN için hazırlanmıştır</p>
+    </footer>
+  </main>
+
+  <!-- Alt Sabit Buzlu Cam Navigasyon (Yan Sekmeler Dahil) -->
+  <nav style="background-color: var(--glass-nav); border-color: var(--glass-border);" class="fixed bottom-0 inset-x-0 z-30 backdrop-blur-2xl border-t px-3 py-2.5">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
+      <button onclick="openSummaryModal()" class="glass-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-2xl text-[11px] font-bold">
+        <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>Gün Sonu</span>
+      </button>
+
+      <button onclick="openCalcModal()" class="glass-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-2xl text-[11px] font-bold">
+        <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span>Kalori Hesapla</span>
+      </button>
+
+      <button onclick="openZeroCalModal()" class="glass-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-2xl text-[11px] font-bold">
+        <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <span>0 kcal Rehber</span>
+      </button>
+
+      <button onclick="openManualModal()" class="glass-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-2xl text-[11px] font-bold">
+        <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span>Manuel Ekle</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- YAN SEKME 1: Günlük Kalori İhtiyacı Hesaplama Aracı Modalı -->
+  <div id="calcModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <div>
+          <h3 class="text-base font-extrabold">Günlük Kalori İhtiyacı Hesaplayıcı</h3>
+          <p class="text-xs text-sec">BMR, Günlük Yakım (TDEE) ve Hedef Limit</p>
+        </div>
+        <button onclick="closeModal('calcModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-sec font-semibold mb-1">Cinsiyet</label>
+            <select id="calcGender" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm outline-none">
+              <option value="male">Erkek</option>
+              <option value="female">Kadın</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sec font-semibold mb-1">Yaş</label>
+            <input id="calcAge" type="number" value="18" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-sec font-semibold mb-1">Boy (cm)</label>
+            <input id="calcHeight" type="number" value="178" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-sec font-semibold mb-1">Kilo (kg)</label>
+            <input id="calcWeight" type="number" value="78" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sec font-semibold mb-1">Hareket & Antrenman Düzeyi</label>
+          <select id="calcActivity" class="glass-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold outline-none">
+            <option value="1.2">Masa Başı / Hareketsiz (Spor yok)</option>
+            <option value="1.375">Hafif Aktif (Haftada 1-3 gün yürüyüş/spor)</option>
+            <option value="1.55" selected>Orta Aktif (Haftada 3-5 gün antrenman)</option>
+            <option value="1.725">Çok Aktif (Haftada 6-7 gün yoğun spor)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sec font-semibold mb-1">Hedefin Nedir?</label>
+          <select id="calcGoalType" class="glass-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold outline-none">
+            <option value="-500" selected>Yağ Yakımı / Kilo Verme (-500 kcal açık)</option>
+            <option value="-300">Hafif Definasyon (-300 kcal açık)</option>
+            <option value="0">Mevcut Kiloyu Koruma</option>
+            <option value="300">Temiz Kas Kazanımı (+300 kcal fazla)</option>
+          </select>
+        </div>
+
+        <button onclick="calculateDailyNeeds()" class="glass-btn w-full py-2.5 rounded-xl font-bold text-sm accent-text border" style="border-color: var(--accent-border);">
+          Değerleri Hesapla
+        </button>
+
+        <!-- Hesaplama Sonucu Kutusu -->
+        <div id="calcResultBox" class="hidden glass-sub rounded-2xl p-3.5 space-y-2.5">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="glass-btn p-2 rounded-xl">
+              <span class="text-[10px] text-sec block">Bazal (BMR)</span>
+              <strong id="resBmr" class="text-sm font-extrabold">0</strong>
+            </div>
+            <div class="glass-btn p-2 rounded-xl">
+              <span class="text-[10px] text-sec block">Günlük Yakım</span>
+              <strong id="resTdee" class="text-sm font-extrabold">0</strong>
+            </div>
+            <div class="accent-soft-box p-2 rounded-xl">
+              <span class="text-[10px] accent-text font-bold block">Hedef Alım</span>
+              <strong id="resTarget" class="text-sm font-extrabold accent-text">0</strong>
+            </div>
+          </div>
+          <button onclick="applyCalculatedGoals()" class="accent-bg w-full font-bold py-2.5 rounded-xl text-xs">
+            Bu Değerleri Günlük Hedefim Olarak Uygula
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YAN SEKME 2: 100 Adet ~0 kcal / Çok Düşük Kalorili Besinler Rehberi Modalı -->
+  <div id="zeroCalModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-3.5 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b pb-3 shrink-0" style="border-color: var(--glass-border);">
+        <div>
+          <h3 class="text-base font-extrabold">~0 kcal & Çok Düşük Kalorili 100 Besin</h3>
+          <p class="text-xs text-sec">Kalori açığını bozmadan tüketebileceğin liste</p>
+        </div>
+        <button onclick="closeModal('zeroCalModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+
+      <!-- Arama ve Kategori Filtresi -->
+      <div class="space-y-2 shrink-0">
+        <input id="zeroSearchInput" oninput="renderZeroCalList()" type="text" placeholder="Besin veya içecek ara (örn: salatalık, soda, tarçın)..." class="glass-input w-full rounded-xl px-3.5 py-2 text-xs outline-none" />
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button onclick="setZeroCat('Tümü')" id="zcat-Tümü" class="zero-cat-btn accent-soft-box accent-text shrink-0 text-[11px] font-bold px-3 py-1 rounded-full">Tümü (100)</button>
+          <button onclick="setZeroCat('İçecekler')" id="zcat-İçecekler" class="zero-cat-btn glass-btn shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full text-sec">İçecekler</button>
+          <button onclick="setZeroCat('Sebze & Yeşillik')" id="zcat-Sebze & Yeşillik" class="zero-cat-btn glass-btn shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full text-sec">Sebze & Yeşillik</button>
+          <button onclick="setZeroCat('Baharat & Sos')" id="zcat-Baharat & Sos" class="zero-cat-btn glass-btn shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full text-sec">Baharat & Sos</button>
+          <button onclick="setZeroCat('Hafif Atıştırmalık')" id="zcat-Hafif Atıştırmalık" class="zero-cat-btn glass-btn shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full text-sec">Hafif</button>
+        </div>
+      </div>
+
+      <!-- Kaydırılabilir 100 Besin Listesi -->
+      <div id="zeroCalListContainer" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Tema ve Renk Seçimi Modalı -->
+  <div id="themeModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <div>
+          <h3 class="text-base font-extrabold">Görünüm & Renk Özelleştirme</h3>
+          <p class="text-xs text-sec">Buzlu Cam Tema Seçenekleri</p>
+        </div>
+        <button onclick="closeModal('themeModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <p class="font-bold text-sec mb-2">Tema Modu (Açık / Koyu)</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="setThemeMode('dark')" id="btnThemeDark" class="glass-btn p-3 rounded-2xl font-bold flex items-center justify-center gap-2">
+              <span>🌙</span>
+              <span>Koyu Cam</span>
+            </button>
+            <button onclick="setThemeMode('light')" id="btnThemeLight" class="glass-btn p-3 rounded-2xl font-bold flex items-center justify-center gap-2">
+              <span>☀️</span>
+              <span>Açık Cam</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-bold text-sec mb-2">Vurgu Rengi Seçin</p>
+          <div class="grid grid-cols-5 gap-2">
+            <button onclick="setAccentColor('emerald')" class="glass-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl">
+              <span class="w-7 h-7 rounded-full bg-[#10b981] shadow"></span>
+              <span class="text-[10px] font-semibold">Zümrüt</span>
+            </button>
+            <button onclick="setAccentColor('blue')" class="glass-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl">
+              <span class="w-7 h-7 rounded-full bg-[#3b82f6] shadow"></span>
+              <span class="text-[10px] font-semibold">Mavi</span>
+            </button>
+            <button onclick="setAccentColor('purple')" class="glass-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl">
+              <span class="w-7 h-7 rounded-full bg-[#8b5cf6] shadow"></span>
+              <span class="text-[10px] font-semibold">Mor</span>
+            </button>
+            <button onclick="setAccentColor('amber')" class="glass-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl">
+              <span class="w-7 h-7 rounded-full bg-[#f59e0b] shadow"></span>
+              <span class="text-[10px] font-semibold">Turuncu</span>
+            </button>
+            <button onclick="setAccentColor('rose')" class="glass-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl">
+              <span class="w-7 h-7 rounded-full bg-[#f43f5e] shadow"></span>
+              <span class="text-[10px] font-semibold">Kırmızı</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('themeModal')" class="accent-bg w-full font-bold py-3 rounded-xl text-sm">Görünümü Uygula</button>
+    </div>
+  </div>
+
+  <!-- Gün Sonu Özeti Modalı -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <div>
+          <h3 class="text-base font-extrabold">KAliori Gün Sonu Raporu</h3>
+          <p id="summaryDateSubtitle" class="text-xs text-sec"></p>
+        </div>
+        <button onclick="closeModal('summaryModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+      <div id="summaryContent" class="space-y-3 text-sm"></div>
+      <button onclick="closeModal('summaryModal')" class="accent-bg w-full font-bold py-3 rounded-xl text-sm">Tamam, Kapat</button>
+    </div>
+  </div>
+
+  <!-- Yedekleme ve Kurulum Modalı -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <div>
+          <h3 class="text-base font-extrabold">Veri Yedekleme & Kurulum</h3>
+          <p class="text-xs accent-text font-semibold">Arda Çetin Özel Sürüm</p>
+        </div>
+        <button onclick="closeModal('guideModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs text-sec leading-relaxed">
+        <div class="glass-sub rounded-2xl p-3.5 space-y-2">
+          <p class="font-bold text-sm" style="color: var(--text-primary);">Veri Yedekleme ve Geri Yükleme</p>
+          <p>Tüm öğün geçmişin, tema ayarların ve hedeflerin cihazının yerel hafızasında saklanır. Dilediğin zaman yedek dosyası indirebilirsin.</p>
+          <div class="pt-1 flex gap-2">
+            <button onclick="exportDataJSON()" class="accent-soft-box accent-text flex-1 font-bold py-2.5 px-3 rounded-xl">Verileri Yedekle</button>
+            <label class="glass-btn flex-1 font-bold py-2.5 px-3 rounded-xl text-center cursor-pointer">
+              Yedek Yükle
+              <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-sub rounded-2xl p-3.5 space-y-1.5">
+          <p class="font-bold text-sm" style="color: var(--text-primary);">Android / Vivo Kurulumu</p>
+          <p><strong>APK Dosyası:</strong> Gönderilen <code>KAliori-Arda.apk</code> dosyasına dokunup yüklemeyi onaylayarak doğrudan kurabilirsin.</p>
+          <p><strong>Chrome Üzerinden:</strong> Sağ üstteki <strong>3 Nokta (⋮) → "Uygulamayı yükle" / "Ana ekrana ekle"</strong> seçeneğiyle tam ekran uygulama olarak ekleyebilirsin.</p>
+        </div>
+      </div>
+
+      <button onclick="closeModal('guideModal')" class="accent-bg w-full font-bold py-3 rounded-xl text-sm">Anladım</button>
+    </div>
+  </div>
+
+  <!-- Ayarlar Modalı -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <h3 class="text-base font-extrabold">KAliori Hedef & Sistem Ayarları</h3>
+        <button onclick="closeModal('settingsModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-sec font-semibold mb-1">Günlük Kalori Hedefi (Almak İstediğin)</label>
+          <input id="settingGoalInput" type="number" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Örn: 1900" />
+        </div>
+
+        <div>
+          <label class="block text-sec font-semibold mb-1">Günlük Ortalama Kalori Yakımı (TDEE)</label>
+          <input id="settingTdeeInput" type="number" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="Örn: 2400" />
+          <p class="text-[11px] text-mut mt-1">Kalori açığı = TDEE - Gün içinde aldığın toplam kalori.</p>
+        </div>
+
+        <div class="pt-2 border-t" style="border-color: var(--glass-border);">
+          <label class="block text-amber-400 font-semibold mb-1">Besin Analiz API Anahtarı (1 Kez Kaydedilir)</label>
+          <input id="settingApiKeyInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none" placeholder="AIzaSy..." />
+          <p class="text-[11px] text-mut mt-1">
+            Ücretsiz anahtar: <a href="https://aistudio.google.com/apikey" target="_blank" class="accent-text underline">aistudio.google.com/apikey</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="saveSettings()" class="accent-bg flex-1 font-bold py-3 rounded-xl text-sm">Ayarları Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manuel Besin Ekleme Modalı -->
+  <div id="manualModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--glass-border);">
+        <h3 class="text-base font-extrabold">Manuel Kalori Ekle</h3>
+        <button onclick="closeModal('manualModal')" class="glass-btn p-1.5 rounded-xl text-sec">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-sec font-semibold mb-1">Besin Adı</label>
+          <input id="manualName" type="text" placeholder="Örn: Protein Bar" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-sec font-semibold mb-1">Kalori (kcal)</label>
+            <input id="manualCal" type="number" placeholder="220" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-sec font-semibold mb-1">Öğün</label>
+            <select id="manualMeal" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm outline-none">
+              <option value="Kahvaltı">Kahvaltı</option>
+              <option value="Öğle Yemeği">Öğle Yemeği</option>
+              <option value="Akşam Yemeği">Akşam Yemeği</option>
+              <option value="Ara Öğün">Ara Öğün</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-mut mb-1">Protein (g)</label>
+            <input id="manualProt" type="number" value="0" class="glass-input w-full rounded-xl px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-mut mb-1">Karb (g)</label>
+            <input id="manualCarb" type="number" value="0" class="glass-input w-full rounded-xl px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-mut mb-1">Yağ (g)</label>
+            <input id="manualFat" type="number" value="0" class="glass-input w-full rounded-xl px-3 py-2 text-sm outline-none" />
+          </div>
+        </div>
+      </div>
+      <button onclick="addManualFood()" class="accent-bg w-full font-bold py-3 rounded-xl text-sm">Listeye Ekle</button>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toast" class="glass-modal fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] text-xs font-semibold px-4 py-2.5 rounded-2xl transition-all text-center"></div>
+
+  <script>
+    const STORAGE_KEY = "kaliori_arda_cetin_v3";
+    const CACHE_KEY = "kaliori_food_cache_arda_v1";
+
+    const CANDIDATE_MODELS = [
+      "gemini-3.5-flash-lite",
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash",
+      "gemini-2.5-pro"
+    ];
+
+    const ACCENT_HEX = {
+      emerald: "#10b981",
+      blue: "#3b82f6",
+      purple: "#8b5cf6",
+      amber: "#f59e0b",
+      rose: "#f43f5e"
+    };
+
+    const BUILTIN_PRESETS = {
+      "2 haşlanmış yumurta ve 1 dilim tam buğday ekmeği": [
+        { name: "Haşlanmış Yumurta (2 adet)", calories: 155, protein: 13, carbs: 1, fat: 11 },
+        { name: "Tam Buğday Ekmeği (1 dilim)", calories: 70, protein: 3, carbs: 13, fat: 1 }
+      ],
+      "200 gr ızgara tavuk göğsü ve 1 kase yoğurt": [
+        { name: "Izgara Tavuk Göğsü (200g)", calories: 330, protein: 62, carbs: 0, fat: 7 },
+        { name: "Yoğurt (1 kase)", calories: 120, protein: 7, carbs: 9, fat: 6 }
+      ],
+      "1 tabak pirinç pilavı": [
+        { name: "Pirinç Pilavı (1 tabak / ~180g)", calories: 250, protein: 4, carbs: 45, fat: 6 }
+      ],
+      "1 orta boy muz ve 1 fincan sade kahve": [
+        { name: "Orta Boy Muz (1 adet)", calories: 105, protein: 1, carbs: 27, fat: 0 },
+        { name: "Sade Filtre / Türk Kahvesi", calories: 5, protein: 0, carbs: 1, fat: 0 }
+      ]
+    };
+
+    // 100 Adet ~0 kcal ve Çok Düşük Kalorili Besin Veritabanı
+    const ZERO_CAL_FOODS = [
+      // İçecekler (25)
+      { name: "Su (1 Bardak / 250 ml)", cal: 0, cat: "İçecekler", note: "Tamamen kalorisiz" },
+      { name: "Doğal Maden Suyu (1 Şişe)", cal: 0, cat: "İçecekler", note: "Mineral deposu, 0 kcal" },
+      { name: "Limonlu Maden Suyu (Şekersiz)", cal: 2, cat: "İçecekler", note: "Sadece taze limon suyu ile" },
+      { name: "Şekersiz Türk Kahvesi (1 Fincan)", cal: 2, cat: "İçecekler", note: "Metabolizmayı destekler" },
+      { name: "Sade Filtre Kahve (1 Kupa)", cal: 3, cat: "İçecekler", note: "Şekersiz ve sütsüz" },
+      { name: "Americano (Şekersiz)", cal: 5, cat: "İçecekler", note: "Espresso + sıcak su" },
+      { name: "Cold Brew (Soğuk Demleme Kahve)", cal: 3, cat: "İçecekler", note: "Şekersiz" },
+      { name: "Şekersiz Siyah Çay (1 Bardak)", cal: 1, cat: "İçecekler", note: "Sıfıra yakın kalori" },
+      { name: "Yeşil Çay (1 Fincan)", cal: 0, cat: "İçecekler", note: "Antioksidan kaynağı" },
+      { name: "Beyaz Çay (1 Fincan)", cal: 0, cat: "İçecekler", note: "0 kcal" },
+      { name: "Matcha Çayı (Sade, Su ile)", cal: 3, cat: "İçecekler", note: "Sütsüz hazırlanan" },
+      { name: "Papatya Çayı (Şekersiz)", cal: 0, cat: "İçecekler", note: "0 kcal" },
+      { name: "Nane-Limon Çayı (Şekersiz)", cal: 2, cat: "İçecekler", note: "Taze yaprak ve limon" },
+      { name: "Ihlamur Çayı (Şekersiz)", cal: 2, cat: "İçecekler", note: "0-2 kcal" },
+      { name: "Adaçayı (Şekersiz)", cal: 1, cat: "İçecekler", note: "0 kcal" },
+      { name: "Rezene Çayı (Şekersiz)", cal: 1, cat: "İçecekler", note: "Şişkinlik giderici" },
+      { name: "Kuşburnu Çayı (Şekersiz)", cal: 4, cat: "İçecekler", note: "C vitamini içerir" },
+      { name: "Hibiskus Çayı (Soğuk/Sıcak)", cal: 2, cat: "İçecekler", note: "Şekersiz" },
+      { name: "Tarçınlı Detoks Suyu (1 Sürahi)", cal: 2, cat: "İçecekler", note: "Çubuk tarçın + su" },
+      { name: "Salatalık & Naneli Su", cal: 3, cat: "İçecekler", note: "Ferahlatıcı" },
+      { name: "Zero / Diyet Kola (1 Kutu 330 ml)", cal: 1, cat: "İçecekler", note: "Şekersiz tatlandırıcılı" },
+      { name: "Şekersiz Soğuk Çay (Light)", cal: 4, cat: "İçecekler", note: "Zero serisi" },
+      { name: "Şekersiz Gazoz (Zero)", cal: 1, cat: "İçecekler", note: "Kalorisiz alternatif" },
+      { name: "Elma Sirkeli Su (1 YK Sirke + Su)", cal: 3, cat: "İçecekler", note: "Kan şekerini dengeler" },
+      { name: "Zencefil Çayı (Taze Kök)", cal: 4, cat: "İçecekler", note: "Termojenik etki" },
+
+      // Sebze & Yeşillik (35)
+      { name: "Salatalık (1 Orta Boy / 100g)", cal: 15, cat: "Sebze & Yeşillik", note: "%95 su içerir" },
+      { name: "Marul / Göbek Salata (100g)", cal: 14, cat: "Sebze & Yeşillik", note: "Yüksek hacim, düşük kcal" },
+      { name: "Kıvırcık Marul (1 Kase)", cal: 8, cat: "Sebze & Yeşillik", note: "Doyurucu lif" },
+      { name: "Roka (1 Demet / 50g)", cal: 12, cat: "Sebze & Yeşillik", note: "Çok düşük kalorili" },
+      { name: "Tere (1 Demet / 50g)", cal: 16, cat: "Sebze & Yeşillik", note: "Vitamin zengini" },
+      { name: "Maydanoz (1 Kase Doğranmış)", cal: 11, cat: "Sebze & Yeşillik", note: "Ödem atıcı" },
+      { name: "Dereotu (1 Kase)", cal: 10, cat: "Sebze & Yeşillik", note: "Taze aroma" },
+      { name: "Taze Nane Yaprağı (1 Avuç)", cal: 6, cat: "Sebze & Yeşillik", note: "6 kcal" },
+      { name: "Kuzukulağı (100g)", cal: 22, cat: "Sebze & Yeşillik", note: "Ekşi ve ferah" },
+      { name: "Semizotu (100g Çiğ)", cal: 16, cat: "Sebze & Yeşillik", note: "Omega-3 kaynağı" },
+      { name: "Ispanak (100g Çiğ)", cal: 23, cat: "Sebze & Yeşillik", note: "Yüksek hacim" },
+      { name: "Pazı (100g Haşlanmış)", cal: 19, cat: "Sebze & Yeşillik", note: "19 kcal" },
+      { name: "Kereviz Sapı (100g)", cal: 14, cat: "Sebze & Yeşillik", note: "Negatif kalori etkili" },
+      { name: "Kabak (100g Haşlama/Izgara)", cal: 17, cat: "Sebze & Yeşillik", note: "Çok hafif sebze" },
+      { name: "Kırmızı Turp (100g)", cal: 16, cat: "Sebze & Yeşillik", note: "Kıtır atıştırmalık" },
+      { name: "Beyaz Lahana (100g Çiğ)", cal: 25, cat: "Sebze & Yeşillik", note: "Uzun süre tok tutar" },
+      { name: "Kırmızı Lahana (100g)", cal: 28, cat: "Sebze & Yeşillik", note: "Salatalar için ideal" },
+      { name: "Çin Marulu / Pak Choi (100g)", cal: 13, cat: "Sebze & Yeşillik", note: "Sadece 13 kcal" },
+      { name: "Kuşkonmaz (100g Haşlanmış)", cal: 20, cat: "Sebze & Yeşillik", note: "20 kcal" },
+      { name: "Çeri Domates (5 Adet)", cal: 15, cat: "Sebze & Yeşillik", note: "15 kcal" },
+      { name: "Sivri Yeşil Biber (2 Adet)", cal: 18, cat: "Sebze & Yeşillik", note: "C vitamini deposu" },
+      { name: "Çarliston Biber (2 Adet)", cal: 16, cat: "Sebze & Yeşillik", note: "16 kcal" },
+      { name: "Kapya Kırmızı Biber (1 Orta Boy)", cal: 26, cat: "Sebze & Yeşillik", note: "Tatlı ve hafif" },
+      { name: "Kültür Mantarı (100g Izgara)", cal: 22, cat: "Sebze & Yeşillik", note: "Et dokusunda 22 kcal" },
+      { name: "Karnabahar (100g Haşlanmış)", cal: 23, cat: "Sebze & Yeşillik", note: "Pirinç alternatifi" },
+      { name: "Brokoli (100g Buharda)", cal: 31, cat: "Sebze & Yeşillik", note: "Yüksek lifli" },
+      { name: "Patlıcan (100g Közlenmiş)", cal: 25, cat: "Sebze & Yeşillik", note: "Yağsız közleme" },
+      { name: "Taze Soğan (2 Dal)", cal: 9, cat: "Sebze & Yeşillik", note: "9 kcal" },
+      { name: "Sarımsak (1 Diş)", cal: 4, cat: "Sebze & Yeşillik", note: "4 kcal" },
+      { name: "Bamya (100g Haşlanmış)", cal: 22, cat: "Sebze & Yeşillik", note: "22 kcal" },
+      { name: "Taze Fasulye (100g Haşlanmış)", cal: 31, cat: "Sebze & Yeşillik", note: "31 kcal" },
+      { name: "Soya Filizi (100g)", cal: 30, cat: "Sebze & Yeşillik", note: "30 kcal" },
+      { name: "Bambu Filizi (100g)", cal: 27, cat: "Sebze & Yeşillik", note: "27 kcal" },
+      { name: "Şalgam Kökü (100g)", cal: 28, cat: "Sebze & Yeşillik", note: "28 kcal" },
+      { name: "Alabaş / Kohlrabi (100g)", cal: 27, cat: "Sebze & Yeşillik", note: "27 kcal" },
+
+      // Baharat & Sos (25)
+      { name: "Kaya Tuzu / Sofra Tuzu (1 ÇK)", cal: 0, cat: "Baharat & Sos", note: "0 kcal" },
+      { name: "Karabiber (1 Çay Kaşığı)", cal: 5, cat: "Baharat & Sos", note: "5 kcal" },
+      { name: "Pul Biber (1 Çay Kaşığı)", cal: 6, cat: "Baharat & Sos", note: "Metabolizma hızlandırıcı" },
+      { name: "Toz Kırmızı Biber (1 ÇK)", cal: 6, cat: "Baharat & Sos", note: "6 kcal" },
+      { name: "Kekik (1 Tatlı Kaşığı)", cal: 5, cat: "Baharat & Sos", note: "5 kcal" },
+      { name: "Kimyon (1 Çay Kaşığı)", cal: 8, cat: "Baharat & Sos", note: "8 kcal" },
+      { name: "Zerdeçal (1 Çay Kaşığı)", cal: 8, cat: "Baharat & Sos", note: "Anti-inflamatuar" },
+      { name: "Toz Tarçın (1 Çay Kaşığı)", cal: 6, cat: "Baharat & Sos", note: "Tatlı isteğini keser" },
+      { name: "Sumak (1 Tatlı Kaşığı)", cal: 7, cat: "Baharat & Sos", note: "Salatalara ekşilik katar" },
+      { name: "Kuru Nane (1 Tatlı Kaşığı)", cal: 5, cat: "Baharat & Sos", note: "5 kcal" },
+      { name: "Biberiye (1 Çay Kaşığı)", cal: 4, cat: "Baharat & Sos", note: "4 kcal" },
+      { name: "Köri Baharatı (1 Çay Kaşığı)", cal: 6, cat: "Baharat & Sos", note: "Tavuk yemekleri için" },
+      { name: "Cajun Baharatı (1 Çay Kaşığı)", cal: 6, cat: "Baharat & Sos", note: "6 kcal" },
+      { name: "Sarımsak Tozu (1 Çay Kaşığı)", cal: 9, cat: "Baharat & Sos", note: "9 kcal" },
+      { name: "Soğan Tozu (1 Çay Kaşığı)", cal: 8, cat: "Baharat & Sos", note: "8 kcal" },
+      { name: "Elma Sirkesi (1 Yemek Kaşığı)", cal: 3, cat: "Baharat & Sos", note: "3 kcal" },
+      { name: "Üzüm Sirkesi (1 Yemek Kaşığı)", cal: 3, cat: "Baharat & Sos", note: "3 kcal" },
+      { name: "Balsamik Sirke (1 Yemek Kaşığı)", cal: 14, cat: "Baharat & Sos", note: "14 kcal" },
+      { name: "Taze Limon Suyu (1 Yemek Kaşığı)", cal: 4, cat: "Baharat & Sos", note: "4 kcal" },
+      { name: "Hardal (Klasik Sarı - 1 Tatlı Kaşığı)", cal: 5, cat: "Baharat & Sos", note: "Düşük kalorili sos" },
+      { name: "Acı Biber Sosu / Tabasco (1 TK)", cal: 1, cat: "Baharat & Sos", note: "1 kcal" },
+      { name: "Sriracha Acı Sos (1 Çay Kaşığı)", cal: 5, cat: "Baharat & Sos", note: "5 kcal" },
+      { name: "Soya Sosu (1 Yemek Kaşığı)", cal: 8, cat: "Baharat & Sos", note: "8 kcal" },
+      { name: "Zero Kalori Ketçap / Sos (1 YK)", cal: 5, cat: "Baharat & Sos", note: "Şekersiz diyet sos" },
+      { name: "Stevia / Sıfır Kalori Tatlandırıcı", cal: 0, cat: "Baharat & Sos", note: "0 kcal" },
+
+      // Hafif Atıştırmalık (15)
+      { name: "Salatalık Turşusu (3 Orta Boy)", cal: 11, cat: "Hafif Atıştırmalık", note: "Kıtır ve 11 kcal" },
+      { name: "Lahana Turşusu (100g)", cal: 19, cat: "Hafif Atıştırmalık", note: "Probiyotik ve 19 kcal" },
+      { name: "Jalapeno Biber Turşusu (5 Dilim)", cal: 4, cat: "Hafif Atıştırmalık", note: "4 kcal" },
+      { name: "Kapari (1 Yemek Kaşığı)", cal: 2, cat: "Hafif Atıştırmalık", note: "2 kcal" },
+      { name: "Konjac (Shirataki) Eriştesi (100g)", cal: 9, cat: "Hafif Atıştırmalık", note: "Neredeyse 0 kcal makarna" },
+      { name: "Konjac (Shirataki) Pirinci (100g)", cal: 9, cat: "Hafif Atıştırmalık", note: "Diyet pilav alternatifi" },
+      { name: "Şekersiz Sakız (1 Adet)", cal: 2, cat: "Hafif Atıştırmalık", note: "Ağız oyalayıcı, 2 kcal" },
+      { name: "Şekersiz Nane Şekeri (1 Adet)", cal: 2, cat: "Hafif Atıştırmalık", note: "2 kcal" },
+      { name: "Şekersiz Diyet Jöle (1 Kase)", cal: 10, cat: "Hafif Atıştırmalık", note: "Tatlı krizine 10 kcal" },
+      { name: "Limon Dilimi (2 Dilim)", cal: 4, cat: "Hafif Atıştırmalık", note: "4 kcal" },
+      { name: "Greyfurt (Çeyrek Dilim)", cal: 13, cat: "Hafif Atıştırmalık", note: "13 kcal" },
+      { name: "Çilek (3 Orta Boy)", cal: 12, cat: "Hafif Atıştırmalık", note: "12 kcal" },
+      { name: "Karpuz (1 İnce Üçgen Dilim / 100g)", cal: 30, cat: "Hafif Atıştırmalık", note: "Su oranı yüksek" },
+      { name: "Yağsız Et / Tavuk Bulyon Suyu (1 Kupa)", cal: 12, cat: "Hafif Atıştırmalık", note: "Sıcak ve doyurucu" },
+      { name: "Nori Deniz Yosunu Yaprağı (1 Yaprak)", cal: 5, cat: "Hafif Atıştırmalık", note: "Çıtır atıştırmalık, 5 kcal" }
+    ];
+
+    let state = {
+      goalCalories: 1900,
+      tdeeCalories: 2400,
+      apiKey: "",
+      workingModel: "",
+      themeMode: "dark",
+      accentColor: "emerald",
+      logs: {}
+    };
+
+    let foodCache = {};
+    let selectedDate = getTodayStr();
+    let selectedZeroCategory = "Tümü";
+    let lastCalcData = null;
+    let recognition = null;
+    let isRecording = false;
+    let waitTimerInterval = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      runSplashScreen();
+      autoSelectMealByHour();
+      renderAll();
+      setupSpeechRecognition();
+    });
+
+    function runSplashScreen() {
+      const bar = document.getElementById("splashBar");
+      const splash = document.getElementById("splashScreen");
+      setTimeout(() => { if (bar) bar.style.width = "100%"; }, 80);
+      setTimeout(() => {
+        if (splash) splash.classList.add("splash-hide");
+      }, 1500);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      html.setAttribute("data-theme", state.themeMode || "dark");
+      html.setAttribute("data-accent", state.accentColor || "emerald");
+
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (metaTheme) {
+        metaTheme.setAttribute("content", state.themeMode === "light" ? "#f1f5f9" : "#070b14");
+      }
+
+      const btnDark = document.getElementById("btnThemeDark");
+      const btnLight = document.getElementById("btnThemeLight");
+      if (btnDark && btnLight) {
+        btnDark.classList.toggle("accent-soft-box", state.themeMode === "dark");
+        btnDark.classList.toggle("accent-text", state.themeMode === "dark");
+        btnLight.classList.toggle("accent-soft-box", state.themeMode === "light");
+        btnLight.classList.toggle("accent-text", state.themeMode === "light");
+      }
+    }
+
+    function setThemeMode(mode) {
+      state.themeMode = mode;
+      saveState();
+      applyTheme();
+      renderAll();
+    }
+
+    function setAccentColor(color) {
+      state.accentColor = color;
+      saveState();
+      applyTheme();
+      renderAll();
+    }
+
+    function openThemeModal() {
+      applyTheme();
+      document.getElementById("themeModal").classList.remove("hidden");
+    }
+
+    function getTodayStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const today = getTodayStr();
+      if (dateStr === today) return "Bugün";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+      return `${d} ${months[m - 1]} ${y}`;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+        const savedCache = localStorage.getItem(CACHE_KEY);
+        if (savedCache) foodCache = JSON.parse(savedCache);
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function saveCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(foodCache)); } catch (e) {}
+    }
+
+    function getActiveApiKey() {
+      return (state.apiKey || "").replace(/[^\x21-\x7E]/g, "").trim();
+    }
+
+    function autoSelectMealByHour() {
+      const h = new Date().getHours();
+      const sel = document.getElementById("mealTypeSelect");
+      if (h >= 5 && h < 11) sel.value = "Kahvaltı";
+      else if (h >= 11 && h < 16) sel.value = "Öğle Yemeği";
+      else if (h >= 16 && h < 22) sel.value = "Akşam Yemeği";
+      else sel.value = "Ara Öğün";
+    }
+
+    function changeDate(offset) {
+      const [y, m, d] = selectedDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + offset);
+      selectedDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      renderAll();
+    }
+
+    function jumpToToday() {
+      selectedDate = getTodayStr();
+      renderAll();
+    }
+
+    function renderAll() {
+      const today = getTodayStr();
+      document.getElementById("currentDateLabel").textContent = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("selectedDateText").textContent = formatDisplayDate(selectedDate);
+      document.getElementById("todayJumpBtn").classList.toggle("hidden", selectedDate === today);
+
+      const hasKey = Boolean(getActiveApiKey());
+      document.getElementById("apiBanner").classList.toggle("hidden", hasKey);
+      document.getElementById("apiWarningDot").classList.toggle("hidden", hasKey);
+
+      const items = state.logs[selectedDate] || [];
+      const totalCal = items.reduce((sum, i) => sum + (Number(i.calories) || 0), 0);
+      const totalProt = items.reduce((sum, i) => sum + (Number(i.protein) || 0), 0);
+      const totalCarb = items.reduce((sum, i) => sum + (Number(i.carbs) || 0), 0);
+      const totalFat = items.reduce((sum, i) => sum + (Number(i.fat) || 0), 0);
+
+      document.getElementById("goalCalDisplay").textContent = `${state.goalCalories} kcal`;
+      document.getElementById("consumedCalDisplay").textContent = Math.round(totalCal);
+      document.getElementById("proteinTotal").textContent = `${Math.round(totalProt)}g`;
+      document.getElementById("carbTotal").textContent = `${Math.round(totalCarb)}g`;
+      document.getElementById("fatTotal").textContent = `${Math.round(totalFat)}g`;
+
+      const remaining = state.goalCalories - totalCal;
+      const remEl = document.getElementById("remainingCalDisplay");
+      const remLabel = document.getElementById("remainingLabel");
+      if (remaining >= 0) {
+        remLabel.textContent = "Kalan Limit";
+        remEl.textContent = `${Math.round(remaining)} kcal`;
+        remEl.className = "font-extrabold accent-text";
+      } else {
+        remLabel.textContent = "Hedef Aşımı";
+        remEl.textContent = `+${Math.abs(Math.round(remaining))} kcal`;
+        remEl.className = "font-extrabold text-rose-400";
+      }
+
+      const netDeficit = state.tdeeCalories - totalCal;
+      const deficitEl = document.getElementById("deficitDisplay");
+      const deficitBox = document.getElementById("deficitBadgeBox");
+      const deficitSub = document.getElementById("deficitSubtext");
+      if (netDeficit >= 0) {
+        deficitEl.textContent = `${Math.round(netDeficit)} kcal`;
+        deficitEl.className = "font-extrabold accent-text";
+        deficitBox.className = "accent-soft-box rounded-2xl p-2.5";
+        deficitSub.textContent = `Yakıma (${state.tdeeCalories} kcal) göre net açık`;
+      } else {
+        deficitEl.textContent = `${Math.abs(Math.round(netDeficit))} kcal Fazla`;
+        deficitEl.className = "font-extrabold text-rose-400";
+        deficitBox.className = "bg-rose-500/15 rounded-2xl p-2.5 border border-rose-500/35";
+        deficitSub.textContent = "Günlük yakım sınırının üzerine çıkıldı";
+      }
+
+      const ring = document.getElementById("calorieRing");
+      const circumference = 314.16;
+      const ratio = Math.min(totalCal / Math.max(state.goalCalories, 1), 1);
+      ring.style.strokeDashoffset = circumference - ratio * circumference;
+      ring.style.stroke = totalCal > state.goalCalories ? "#f43f5e" : (ACCENT_HEX[state.accentColor] || "#10b981");
+
+      renderFoodList(items);
+    }
+
+    function renderFoodList(items) {
+      const container = document.getElementById("foodListContainer");
+      document.getElementById("entryCountBadge").textContent = `${items.length} besin`;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center space-y-1.5">
+            <p class="text-sm font-bold">Henüz besin eklenmedi</p>
+            <p class="text-xs text-sec">Yukarıya yediğin yemeği yaz, mikrofonla söyle veya 0 kcal rehberinden ekle.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.slice().reverse().map((item) => `
+        <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="accent-soft-box accent-text text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md">${escapeHtml(item.meal || "Öğün")}</span>
+              <span class="text-[11px] text-mut">${item.time || ""}</span>
+            </div>
+            <p class="text-sm font-bold truncate mt-1">${escapeHtml(item.name)}</p>
+            <p class="text-[11px] text-sec mt-0.5">
+              P: <span class="text-sky-400 font-semibold">${item.protein || 0}g</span> •
+              K: <span class="text-amber-400 font-semibold">${item.carbs || 0}g</span> •
+              Y: <span class="text-rose-400 font-semibold">${item.fat || 0}g</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="text-right">
+              <span class="text-base font-extrabold accent-text">${Math.round(item.calories)}</span>
+              <span class="block text-[10px] text-mut -mt-1">kcal</span>
+            </div>
+            <button onclick="deleteFood('${item.id}')" class="glass-btn p-2 rounded-xl text-sec hover:text-rose-400" title="Sil">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function appendParsedFoods(parsedFoods, mealType) {
+      if (!state.logs[selectedDate]) state.logs[selectedDate] = [];
+      const nowTime = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      let addedCal = 0;
+
+      parsedFoods.forEach(f => {
+        const cal = Number(f.calories) || 0;
+        addedCal += cal;
+        state.logs[selectedDate].push({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: f.name || "Besin",
+          calories: cal,
+          protein: Number(f.protein) || 0,
+          carbs: Number(f.carbs) || 0,
+          fat: Number(f.fat) || 0,
+          meal: mealType,
+          time: nowTime
+        });
+      });
+
+      saveState();
+      renderAll();
+      showToast(`${parsedFoods.length} besin eklendi (+${Math.round(addedCal)} kcal)`);
+    }
+
+    async function callGeminiWithModel(modelName, apiKey, prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1 }
+        })
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        const msg = errBody?.error?.message || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+
+      const data = await res.json();
+      const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const jsonMatch = rawReply.match(/\[[\s\S]*\]/);
+      if (!jsonMatch) throw new Error("Veri ayrıştırılamadı.");
+      return JSON.parse(jsonMatch[0]);
+    }
+
+    async function analyzeAndAddFood() {
+      const inputEl = document.getElementById("foodInput");
+      const rawText = inputEl.value.trim();
+      if (!rawText) {
+        showToast("Lütfen yediğin bir besini yaz veya söyle.");
+        return;
+      }
+
+      const mealType = document.getElementById("mealTypeSelect").value;
+      const normalizedKey = rawText.toLowerCase().replace(/\s+/g, " ");
+
+      if (BUILTIN_PRESETS[normalizedKey]) {
+        appendParsedFoods(BUILTIN_PRESETS[normalizedKey], mealType);
+        inputEl.value = "";
+        return;
+      }
+      if (foodCache[normalizedKey]) {
+        appendParsedFoods(foodCache[normalizedKey], mealType);
+        inputEl.value = "";
+        return;
+      }
+
+      const apiKey = getActiveApiKey();
+      if (!apiKey) {
+        openSettingsModal();
+        showToast("Önce besin analiz anahtarını gir.");
+        return;
+      }
+
+      setLoadingState(true);
+
+      const prompt = `Aşağıdaki Türkçe besin metnini analiz et, porsiyonları hesapla ve SADECE JSON dizisi döndür. Başka hiçbir açıklama yazma.
+Metin: "${rawText}"
+Örnek çıktı: [{"name":"Zurna Tavuk Dürüm (1 adet)","calories":680,"protein":36,"carbs":72,"fat":26}]`;
+
+      const modelsToTry = state.workingModel
+        ? [state.workingModel, ...CANDIDATE_MODELS.filter(m => m !== state.workingModel)]
+        : CANDIDATE_MODELS;
+
+      let lastError = null;
+      let parsedFoods = null;
+
+      for (const model of modelsToTry) {
+        try {
+          parsedFoods = await callGeminiWithModel(model, apiKey, prompt);
+          if (Array.isArray(parsedFoods) && parsedFoods.length > 0) {
+            state.workingModel = model;
+            saveState();
+            break;
+          }
+        } catch (err) {
+          lastError = err;
+          if (err.message && err.message.toLowerCase().includes("api key not valid")) break;
+        }
+      }
+
+      setLoadingState(false);
+
+      if (parsedFoods && parsedFoods.length > 0) {
+        foodCache[normalizedKey] = parsedFoods;
+        saveCache();
+        appendParsedFoods(parsedFoods, mealType);
+        inputEl.value = "";
+      } else {
+        const msg = lastError ? lastError.message : "Bağlantı hatası";
+        showToast(`Hata: ${msg}`);
+      }
+    }
+
+    function setLoadingState(loading) {
+      const btn = document.getElementById("analyzeBtn");
+      const txt = document.getElementById("analyzeBtnText");
+      const spin = document.getElementById("analyzeSpinner");
+      const badge = document.getElementById("aiStatusBadge");
+
+      if (waitTimerInterval) {
+        clearInterval(waitTimerInterval);
+        waitTimerInterval = null;
+      }
+
+      btn.disabled = loading;
+      spin.classList.toggle("hidden", !loading);
+
+      if (loading) {
+        let sec = 1;
+        txt.textContent = `Hesaplanıyor (1s)...`;
+        badge.textContent = "Analiz ediliyor...";
+        waitTimerInterval = setInterval(() => {
+          sec++;
+          txt.textContent = `Hesaplanıyor (${sec}s)...`;
+        }, 1000);
+      } else {
+        txt.textContent = "Hesapla ve Ekle";
+        badge.textContent = "Hazır";
+      }
+    }
+
+    function quickFill(text) {
+      document.getElementById("foodInput").value = text;
+      analyzeAndAddFood();
+    }
+
+    function deleteFood(id) {
+      if (!state.logs[selectedDate]) return;
+      state.logs[selectedDate] = state.logs[selectedDate].filter(item => item.id !== id);
+      saveState();
+      renderAll();
+      showToast("Kayıt silindi.");
+    }
+
+    /* --- YAN SEKME 1: KALORİ İHTİYACI HESAPLAMA --- */
+    function openCalcModal() {
+      document.getElementById("calcModal").classList.remove("hidden");
+    }
+
+    function calculateDailyNeeds() {
+      const gender = document.getElementById("calcGender").value;
+      const age = Number(document.getElementById("calcAge").value);
+      const height = Number(document.getElementById("calcHeight").value);
+      const weight = Number(document.getElementById("calcWeight").value);
+      const activity = Number(document.getElementById("calcActivity").value);
+      const goalOffset = Number(document.getElementById("calcGoalType").value);
+
+      if (!age || !height || !weight) {
+        showToast("Lütfen yaş, boy ve kilo bilgilerini gir.");
+        return;
+      }
+
+      // Mifflin-St Jeor Denklemi
+      let bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === "male" ? 5 : -161);
+      bmr = Math.round(bmr);
+      const tdee = Math.round(bmr * activity);
+      const target = Math.max(1200, tdee + goalOffset);
+
+      lastCalcData = { bmr, tdee, target };
+
+      document.getElementById("resBmr").textContent = `${bmr} kcal`;
+      document.getElementById("resTdee").textContent = `${tdee} kcal`;
+      document.getElementById("resTarget").textContent = `${target} kcal`;
+      document.getElementById("calcResultBox").classList.remove("hidden");
+    }
+
+    function applyCalculatedGoals() {
+      if (!lastCalcData) return;
+      state.tdeeCalories = lastCalcData.tdee;
+      state.goalCalories = lastCalcData.target;
+      saveState();
+      renderAll();
+      closeModal("calcModal");
+      showToast(`Yeni hedef uygulandı: ${lastCalcData.target} kcal`);
+    }
+
+    /* --- YAN SEKME 2: 100 ADET ~0 KCAL BESİN REHBERİ --- */
+    function openZeroCalModal() {
+      renderZeroCalList();
+      document.getElementById("zeroCalModal").classList.remove("hidden");
+    }
+
+    function setZeroCat(cat) {
+      selectedZeroCategory = cat;
+      document.querySelectorAll(".zero-cat-btn").forEach(btn => {
+        btn.classList.remove("accent-soft-box", "accent-text", "font-bold");
+        btn.classList.add("glass-btn", "text-sec");
+      });
+      const activeBtn = document.getElementById(`zcat-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove("glass-btn", "text-sec");
+        activeBtn.classList.add("accent-soft-box", "accent-text", "font-bold");
+      }
+      renderZeroCalList();
+    }
+
+    function renderZeroCalList() {
+      const query = (document.getElementById("zeroSearchInput").value || "").toLowerCase().trim();
+      const container = document.getElementById("zeroCalListContainer");
+
+      const filtered = ZERO_CAL_FOODS.filter(item => {
+        const matchCat = selectedZeroCategory === "Tümü" || item.cat === selectedZeroCategory;
+        const matchText = item.name.toLowerCase().includes(query) || item.note.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="glass-sub p-4 rounded-2xl text-center text-xs text-sec">Aramana uygun besin bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="glass-sub rounded-2xl p-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold truncate">${escapeHtml(item.name)}</p>
+            <p class="text-[10px] text-sec mt-0.5">${escapeHtml(item.cat)} • ${escapeHtml(item.note)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="accent-soft-box accent-text text-[11px] font-extrabold px-2 py-1 rounded-lg">${item.cal} kcal</span>
+            <button onclick="addZeroCalItem('${escapeHtml(item.name)}', ${item.cal})" class="glass-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:opacity-90" title="Bugüne Ekle">
+              + Ekle
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addZeroCalItem(name, cal) {
+      const mealType = document.getElementById("mealTypeSelect").value;
+      appendParsedFoods([{ name, calories: cal, protein: 0, carbs: 0, fat: 0 }], mealType);
+    }
+
+    /* --- DİĞER MODALLAR --- */
+    function openSummaryModal() {
+      const items = state.logs[selectedDate] || [];
+      const totalCal = Math.round(items.reduce((s, i) => s + (Number(i.calories) || 0), 0));
+      const totalProt = Math.round(items.reduce((s, i) => s + (Number(i.protein) || 0), 0));
+      const totalCarb = Math.round(items.reduce((s, i) => s + (Number(i.carbs) || 0), 0));
+      const totalFat = Math.round(items.reduce((s, i) => s + (Number(i.fat) || 0), 0));
+      const netDeficit = Math.round(state.tdeeCalories - totalCal);
+      const goalDiff = Math.round(state.goalCalories - totalCal);
+
+      document.getElementById("summaryDateSubtitle").textContent = `${formatDisplayDate(selectedDate)} • Arda Çetin`;
+
+      let statusBanner = "";
+      if (totalCal === 0) {
+        statusBanner = `<div class="glass-sub p-3.5 rounded-2xl text-sec text-xs">Bu tarih için henüz öğün girişi yapılmamış.</div>`;
+      } else if (netDeficit >= 300) {
+        statusBanner = `<div class="accent-soft-box p-3.5 rounded-2xl text-xs leading-relaxed">
+          <strong class="accent-text block text-sm mb-1">Hedef Kalori Açığı Yakalandı</strong>
+          Bugün toplam <strong>${totalCal} kcal</strong> aldın ve günlük yakımına göre <strong>${netDeficit} kcal</strong> kalori açığı oluşturdun.
+        </div>`;
+      } else if (netDeficit > 0) {
+        statusBanner = `<div class="bg-sky-500/15 border border-sky-500/35 p-3.5 rounded-2xl text-xs leading-relaxed">
+          <strong class="text-sky-400 block text-sm mb-1">Dengeli İlerleme</strong>
+          Bugün <strong>${totalCal} kcal</strong> aldın ve <strong>${netDeficit} kcal</strong> açık verdin.
+        </div>`;
+      } else {
+        statusBanner = `<div class="bg-rose-500/15 border border-rose-500/35 p-3.5 rounded-2xl text-xs leading-relaxed">
+          <strong class="text-rose-400 block text-sm mb-1">Günlük Yakım Sınırı Aşıldı</strong>
+          Bugün <strong>${totalCal} kcal</strong> ile yakım sınırının <strong>${Math.abs(netDeficit)} kcal</strong> üzerine çıktın.
+        </div>`;
+      }
+
+      document.getElementById("summaryContent").innerHTML = `
+        ${statusBanner}
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="glass-sub p-3 rounded-2xl">
+            <span class="text-[11px] text-sec">Alınan Toplam Kalori</span>
+            <p class="text-lg font-extrabold mt-0.5">${totalCal} kcal</p>
+          </div>
+          <div class="glass-sub p-3 rounded-2xl">
+            <span class="text-[11px] text-sec">Net Kalori Açığı</span>
+            <p class="text-lg font-extrabold ${netDeficit >= 0 ? 'accent-text' : 'text-rose-400'} mt-0.5">${netDeficit >= 0 ? netDeficit + ' kcal' : '+' + Math.abs(netDeficit) + ' kcal'}</p>
+          </div>
+          <div class="glass-sub p-3 rounded-2xl">
+            <span class="text-[11px] text-sec">Hedef Bütçe Farkı</span>
+            <p class="text-sm font-bold mt-0.5">${goalDiff >= 0 ? goalDiff + ' kcal kaldı' : Math.abs(goalDiff) + ' kcal aşıldı'}</p>
+          </div>
+          <div class="glass-sub p-3 rounded-2xl">
+            <span class="text-[11px] text-sec">Makro Dağılımı</span>
+            <p class="text-xs font-bold mt-1">${totalProt}g P • ${totalCarb}g K • ${totalFat}g Y</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("summaryModal").classList.remove("hidden");
+    }
+
+    function openGuideModal() {
+      document.getElementById("guideModal").classList.remove("hidden");
+    }
+
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `KAliori_ArdaCetin_Yedek_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Yedek dosyası indirildi.");
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === "object") {
+            state = { ...state, ...imported };
+            saveState();
+            applyTheme();
+            renderAll();
+            showToast("Veriler başarıyla geri yüklendi.");
+          }
+        } catch {
+          showToast("Geçersiz yedek dosyası.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openSettingsModal() {
+      document.getElementById("settingGoalInput").value = state.goalCalories;
+      document.getElementById("settingTdeeInput").value = state.tdeeCalories;
+      document.getElementById("settingApiKeyInput").value = state.apiKey || "";
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+
+    function saveSettings() {
+      const goal = Number(document.getElementById("settingGoalInput").value);
+      const tdee = Number(document.getElementById("settingTdeeInput").value);
+      const key = document.getElementById("settingApiKeyInput").value.replace(/[^\x21-\x7E]/g, "").trim();
+
+      if (goal >= 800 && goal <= 10000) state.goalCalories = goal;
+      if (tdee >= 1000 && tdee <= 12000) state.tdeeCalories = tdee;
+      state.apiKey = key;
+      state.workingModel = "";
+
+      saveState();
+      renderAll();
+      closeModal("settingsModal");
+      showToast("Ayarlar kaydedildi.");
+    }
+
+    function openManualModal() {
+      document.getElementById("manualMeal").value = document.getElementById("mealTypeSelect").value;
+      document.getElementById("manualModal").classList.remove("hidden");
+    }
+
+    function addManualFood() {
+      const name = document.getElementById("manualName").value.trim();
+      const calories = Number(document.getElementById("manualCal").value);
+      if (!name || isNaN(calories)) {
+        showToast("Besin adı ve kalori zorunludur.");
+        return;
+      }
+
+      if (!state.logs[selectedDate]) state.logs[selectedDate] = [];
+      state.logs[selectedDate].push({
+        id: Date.now().toString(36),
+        name,
+        calories,
+        protein: Number(document.getElementById("manualProt").value) || 0,
+        carbs: Number(document.getElementById("manualCarb").value) || 0,
+        fat: Number(document.getElementById("manualFat").value) || 0,
+        meal: document.getElementById("manualMeal").value,
+        time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+      });
+
+      saveState();
+      renderAll();
+      closeModal("manualModal");
+      document.getElementById("manualName").value = "";
+      document.getElementById("manualCal").value = "";
+      showToast(`${name} eklendi (+${calories} kcal)`);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function setupSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return;
+      recognition = new SpeechRecognition();
+      recognition.lang = "tr-TR";
+      recognition.interimResults = false;
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const inputEl = document.getElementById("foodInput");
+        inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
+        stopRecordingUI();
+      };
+      recognition.onerror = () => stopRecordingUI();
+      recognition.onend = () => stopRecordingUI();
+    }
+
+    function toggleVoiceInput() {
+      if (!recognition) {
+        showToast("Tarayıcın sesli girişi desteklemiyor, klavyedeki mikrofonu kullanabilirsin.");
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
+        stopRecordingUI();
+      } else {
+        isRecording = true;
+        document.getElementById("micBtn").classList.add("mic-recording");
+        recognition.start();
+        showToast("Dinleniyor, yediğini söyle...");
+      }
+    }
+
+    function stopRecordingUI() {
+      isRecording = false;
+      document.getElementById("micBtn").classList.remove("mic-recording");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+  </script>
+</body>
+</html>
